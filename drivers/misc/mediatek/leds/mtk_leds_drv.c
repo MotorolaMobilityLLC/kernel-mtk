@@ -100,9 +100,9 @@ static DEFINE_MUTEX(bl_level_limit_mutex);
  ***************************************************************************/
 int setMaxbrightness(int max_level, int enable)
 {
-#if defined(CONFIG_MTK_AAL_SUPPORT)
+//#if !defined(CONFIG_MTK_AAL_SUPPORT)
 	struct cust_mt65xx_led *cust_led_list = mt_get_cust_led_list();
-
+#if !defined(CONFIG_MTK_AAL_SUPPORT)
 	mutex_lock(&bl_level_limit_mutex);
 
     /*
@@ -147,6 +147,14 @@ int setMaxbrightness(int max_level, int enable)
 	pr_info("Set max brightness go through AAL\n");
 	disp_bls_set_max_backlight(((((1 << LED_INTERNAL_LEVEL_BIT_CNT) -
 				      1) * max_level + 127) / 255));
+	if (current_level != 0) {
+	if (enable == 1 && max_level < last_level) {
+		pr_info("setMaxbrightness: limit=%d, current=%d\n", max_level, last_level);
+		mt65xx_led_set_cust(&cust_led_list[MT65XX_LED_TYPE_LCD],max_level);
+	} else {
+		mt65xx_led_set_cust(&cust_led_list[MT65XX_LED_TYPE_LCD],last_level);
+		}
+	}
 #endif				/* endif CONFIG_MTK_AAL_SUPPORT */
 	return 0;
 }
