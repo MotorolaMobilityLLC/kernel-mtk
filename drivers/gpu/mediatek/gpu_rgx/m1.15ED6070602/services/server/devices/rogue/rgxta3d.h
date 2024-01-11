@@ -198,7 +198,7 @@ typedef struct {
 	DEVMEM_MEMDESC			*psFWZSBufferMemDesc;
 	RGXFWIF_DEV_VIRTADDR	sZSBufferFWDevVAddr;
 
-	DEVMEMINT_RESERVATION	*psReservation;
+	DEVMEMINT_RESERVATION2	*psReservation;
 	PMR						*psPMR;
 	DEVMEMINT_MAPPING		*psMapping;
 	PVRSRV_MEMALLOCFLAGS_T	uiMapFlags;
@@ -269,6 +269,13 @@ PVRSRV_ERROR RGXCreateZSBufferKM(CONNECTION_DATA			*psConnection,
                                  PMR						*psPMR,
                                  PVRSRV_MEMALLOCFLAGS_T		uiMapFlags,
                                  RGX_ZSBUFFER_DATA			**ppsZSBuffer);
+
+PVRSRV_ERROR RGXCreateZSBufferKM2(CONNECTION_DATA * psConnection,
+                                 PVRSRV_DEVICE_NODE	*psDeviceNode,
+                                 DEVMEMINT_RESERVATION2	*psReservation,
+                                 PMR					*psPMR,
+                                 PVRSRV_MEMALLOCFLAGS_T		uiMapFlags,
+                                 RGX_ZSBUFFER_DATA **ppsZSBuffer);
 
 /*
 	RGXDestroyZSBufferKM
