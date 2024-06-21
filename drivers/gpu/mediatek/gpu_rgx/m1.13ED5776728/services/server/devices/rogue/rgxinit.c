@@ -3546,7 +3546,6 @@ PVRSRV_ERROR DevDeInitRGX(PVRSRV_DEVICE_NODE *psDeviceNode)
 	eError = DeviceDepBridgeDeInit(psDevInfo->sDevFeatureCfg.ui64Features);
 	PVR_LOG_IF_ERROR(eError, "DeviceDepBridgeDeInit");
 
-#if	defined(PDUMP)
 	DevmemIntFreeDefBackingPage(psDeviceNode,
 								&psDeviceNode->sDummyPage,
 								DUMMY_PAGE);
@@ -3554,7 +3553,6 @@ PVRSRV_ERROR DevDeInitRGX(PVRSRV_DEVICE_NODE *psDeviceNode)
 	DevmemIntFreeDefBackingPage(psDeviceNode,
 								&psDeviceNode->sDevZeroPage,
 								DEV_ZERO_PAGE);
-#endif
 
 #if defined(PVRSRV_FORCE_UNLOAD_IF_BAD_STATE)
 	if (PVRSRVGetPVRSRVData()->eServicesState != PVRSRV_SERVICES_STATE_OK)
@@ -4707,7 +4705,6 @@ PVRSRV_ERROR RGXRegisterDevice(PVRSRV_DEVICE_NODE *psDeviceNode)
 	}
 #endif
 
-#if defined(PDUMP)
 	eError = DevmemIntAllocDefBackingPage(psDeviceNode,
 										  &psDeviceNode->sDummyPage,
 										  PVR_DUMMY_PAGE_INIT_VALUE,
@@ -4729,11 +4726,9 @@ PVRSRV_ERROR RGXRegisterDevice(PVRSRV_DEVICE_NODE *psDeviceNode)
 		PVR_DPF((PVR_DBG_ERROR, "%s: Failed to allocate Zero page.", __func__));
 		goto e17;
 	}
-#endif
 
 	return PVRSRV_OK;
 
-#if defined(PDUMP)
 e17:
 	DevmemIntFreeDefBackingPage(psDeviceNode,
 								&psDeviceNode->sDummyPage,
@@ -4741,7 +4736,6 @@ e17:
 e16:
 #if defined(SUPPORT_POWER_SAMPLING_VIA_DEBUGFS)
 	OSLockDestroy(psDevInfo->hCounterDumpingLock);
-#endif
 #endif
 
 e15:
