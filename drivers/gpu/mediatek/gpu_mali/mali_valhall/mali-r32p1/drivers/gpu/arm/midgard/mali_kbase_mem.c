@@ -4812,6 +4812,7 @@ unwind:
 	kbase_mem_shrink_cpu_mapping(kctx, reg, 0, pinned_pages);
 
 	for (i = 0; i < pinned_pages; i++) {
+	while (++i < pinned_pages) {
 		put_page(pages[i]);
 		pages[i] = NULL;
 	}
@@ -4830,6 +4831,8 @@ static void kbase_jd_user_buf_unmap(struct kbase_context *kctx, struct kbase_mem
 	struct page **pages;
 	unsigned long offset_within_page = alloc->imported.user_buf.address & ~PAGE_MASK;
 	unsigned long remaining_size = alloc->imported.user_buf.size;
+
+	lockdep_assert_held(&kctx->reg_lock);
 
 	lockdep_assert_held(&kctx->reg_lock);
 

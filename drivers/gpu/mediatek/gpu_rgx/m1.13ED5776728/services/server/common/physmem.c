@@ -368,6 +368,7 @@ PVRSRV_ERROR PhysMemValidateParams(IMG_UINT32 ui32NumPhysChunks,
 				 "PMR size exceeds limit #Chunks: %u ChunkSz 0x%"IMG_UINT64_FMTSPECX,
 					ui32NumVirtChunks,
 					(IMG_UINT64)IMG_UINT64_C(1) << uiLog2AllocPageSize));
+
 		return PVRSRV_ERROR_PMR_TOO_LARGE;
 	}
 

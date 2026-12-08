@@ -139,6 +139,8 @@ struct _DEVMEMINT_HEAP_
 
 	/* Copy of the heap index from Device Heap Configuration module */
 	IMG_UINT32 uiHeapIndex;
+
+	ATOMIC_T uiRefCount;
 };
 
 struct _DEVMEMINT_RESERVATION_
@@ -1665,6 +1667,12 @@ DevmemIntReserveRange2(DEVMEMINT_HEAP *psDevmemHeap,
 	}
 
 	uiNumPages = uiAllocationSize >> psDevmemHeap->uiLog2PageSize;
+
+	if (!DevmemIntHeapAcquire(psDevmemHeap))
+	{
+		PVR_GOTO_WITH_ERROR(eError, PVRSRV_ERROR_REFCOUNT_OVERFLOW,
+		                    ErrorReturnError);
+	}
 
 	/* allocate memory to record the reservation info */
 	ui64MapSize = sizeof(*psReservation->pui8Map) * LOG2_DIV(uiNumPages, MAP_MASK_SHIFT);

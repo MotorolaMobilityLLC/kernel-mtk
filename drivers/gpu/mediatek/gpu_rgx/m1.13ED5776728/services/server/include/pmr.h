@@ -76,6 +76,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 /* Maximum size PMR can have is 1G of memory */
 #define PMR_MAX_SUPPORTED_SIZE IMG_UINT64_C(0x200000000)
+#define PMR_MAX_SUPPORTED_SIZE (0x40000000ULL)
 /* Max number of pages in a PMR at 4k page size */
 #define PMR_MAX_SUPPORTED_4K_PAGE_COUNT (PMR_MAX_SUPPORTED_SIZE >> 12ULL)
 
@@ -103,6 +104,18 @@ typedef struct _PMR_EXPORT_ PMR_EXPORT;
 typedef struct _PMR_PAGELIST_ PMR_PAGELIST;
 
 IMG_INT32 PMRGetLiveCount(void);
+
+/*
+* PMRValidateSize
+*
+* Given a size value, check the value against the max supported
+* PMR size of 1GB. Return IMG_FALSE if size exceeds max, IMG_TRUE
+* otherwise.
+*/
+static inline IMG_BOOL PMRValidateSize(IMG_UINT64 uiSize)
+{
+	return (uiSize > PMR_MAX_SUPPORTED_SIZE) ? IMG_FALSE : IMG_TRUE;
+}
 
 /*
 * PMRValidateSize
@@ -499,7 +512,9 @@ PMR_WriteBytes(PMR *psPMR,
 
 @Input          psPMR            PMR to map.
 
+
 @Input          pOSMMapData      OS specific data needed to create a mapping.
+
 
 @Input          uiCpuAccessFlags Flags to indicate if the mapping request
                                  requires read, write or both access.

@@ -442,6 +442,7 @@ OSMMapPMRGeneric(PMR *psPMR, PMR_MMAP_DATA pOSMMapData)
 	PMRLockPMR(psPMR);
 
 	PMRCpuMapCountIncr(psPMR);
+
 	sPageProt = vm_get_page_prot(ps_vma->vm_flags);
 
 	eError = DevmemCPUCacheMode(psDevNode,

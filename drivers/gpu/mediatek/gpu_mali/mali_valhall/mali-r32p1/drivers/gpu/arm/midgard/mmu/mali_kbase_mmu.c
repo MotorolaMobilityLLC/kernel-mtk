@@ -2074,9 +2074,7 @@ int kbase_mmu_teardown_pages(struct kbase_device *kbdev,
 			nr -= count;
 			continue;
 		}
-
 		mmu_mode->set_num_valid_entries(page, num_of_valid_entries);
-
 		kbase_mmu_sync_pgd(
 			kbdev, kbase_dma_addr(p) + (index * sizeof(u64)),
 			pcount * sizeof(u64));
